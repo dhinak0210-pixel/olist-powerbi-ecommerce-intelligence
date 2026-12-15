@@ -1,0 +1,41 @@
+/// Marketplace sellers (3,095 distinct seller accounts).
+table Dim_Sellers
+
+	column 'Seller ID'
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_geo_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: seller_geo_key
+
+	column seller_zip_code_prefix
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+	column 'Seller City'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_city
+
+	column 'Seller State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column 'Seller Region'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_region
+
+	partition Dim_Sellers = entity
+		mode: directLake
+		source
+			entityName: bi_dim_sellers
+			expressionSource: 'DirectLake - Olist Lakehouse'

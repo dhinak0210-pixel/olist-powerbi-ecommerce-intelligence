@@ -1,0 +1,80 @@
+/// Payment sequence fact table (103,886 rows) kept separate from order items to avoid revenue duplication.
+table Fact_Payments
+
+	/// Total payment transaction value for recognized orders (isolated grain).
+	measure 'Payment Value' =
+			CALCULATE (
+			    SUM ( 'Fact_Payments'[payment_value] ),
+			    KEEPFILTERS ( 'Fact_Payments'[is_recognized_sale] = TRUE () )
+			)
+		formatString: "R$" #,##0.00
+		displayFolder: 08 - Payments
+
+	/// Mean payment installment count across recognized payment rows.
+	measure 'Avg Installments' =
+			CALCULATE (
+			    AVERAGE ( 'Fact_Payments'[payment_installments] ),
+			    KEEPFILTERS ( 'Fact_Payments'[is_recognized_sale] = TRUE () )
+			)
+		formatString: 0.0
+		displayFolder: 08 - Payments
+
+	column payment_sk
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: payment_sk
+
+	column order_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column payment_sequential
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: payment_sequential
+
+	column payment_type
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column 'Payment Method'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_type_display
+
+	column payment_installments
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: payment_installments
+
+	column payment_value
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: payment_value
+
+	column is_recognized_sale
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_recognized_sale
+
+	partition Fact_Payments = entity
+		mode: directLake
+		source
+			entityName: bi_fact_payments
+			expressionSource: 'DirectLake - Olist Lakehouse'

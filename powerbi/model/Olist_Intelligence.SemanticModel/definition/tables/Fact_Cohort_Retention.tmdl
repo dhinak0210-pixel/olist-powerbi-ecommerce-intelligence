@@ -1,0 +1,82 @@
+/// Pre-aggregated monthly cohort retention matrix (cohort_month_date x cohort_age_months).
+table Fact_Cohort_Retention
+
+	/// Cohort active customers divided by original cohort size for the selected cohort month and age.
+	measure 'Customer Retention Rate' =
+			DIVIDE (
+			    SUM ( 'Fact_Cohort_Retention'[active_customers] ),
+			    SUM ( 'Fact_Cohort_Retention'[cohort_size] )
+			)
+		formatString: 0.00%
+		displayFolder: 09 - Cohort Retention
+
+	/// Distinct active customers in a cohort month at a given cohort age.
+	measure 'Cohort Active Customers' = SUM ( 'Fact_Cohort_Retention'[active_customers] )
+		formatString: #,##0
+		displayFolder: 09 - Cohort Retention
+
+	column cohort_month_date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: cohort_month_date
+
+	column 'Cohort Month'
+		dataType: dateTime
+		formatString: yyyy-MM
+		summarizeBy: none
+		sourceColumn: cohort_month_label
+
+	column 'Cohort Age (Months)'
+		dataType: double
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: cohort_age_months
+
+	column calendar_month_date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: calendar_month_date
+
+	column cohort_size
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: cohort_size
+
+	column active_customers
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: active_customers
+
+	column cohort_orders
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: cohort_orders
+
+	column cohort_revenue
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: cohort_revenue
+
+	column retention_rate
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: retention_rate
+
+	column is_complete_period
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_complete_period
+
+	partition Fact_Cohort_Retention = entity
+		mode: directLake
+		source
+			entityName: bi_fact_cohort_retention
+			expressionSource: 'DirectLake - Olist Lakehouse'

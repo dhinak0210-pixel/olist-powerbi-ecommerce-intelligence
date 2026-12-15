@@ -1,0 +1,215 @@
+/// Persistent customer dimension at customer_unique_id grain (96,096 buyers) with LTV and 180-day churn proxy.
+table Dim_Customers
+
+	/// Unique buyers with 2 or more recognized orders across their history.
+	measure 'Repeat Customers' =
+			CALCULATE (
+			    COUNTROWS ( 'Dim_Customers' ),
+			    KEEPFILTERS ( 'Dim_Customers'[is_repeat_customer] = TRUE () )
+			)
+		formatString: #,##0
+		displayFolder: 04 - Customers
+
+	/// Share of valid-order customers who purchased more than once.
+	measure 'Repeat Customer Rate' =
+			VAR _validCustomers =
+			    CALCULATE (
+			        COUNTROWS ( 'Dim_Customers' ),
+			        KEEPFILTERS ( 'Dim_Customers'[total_valid_orders] > 0 )
+			    )
+			RETURN
+			    DIVIDE ( [Repeat Customers], _validCustomers )
+		formatString: 0.00%
+		displayFolder: 04 - Customers
+
+	/// Valid customers with >=180 days inactivity relative to 2018-09-03 (analytical churn proxy).
+	measure 'Churned Customer Count' =
+			CALCULATE (
+			    COUNTROWS ( 'Dim_Customers' ),
+			    KEEPFILTERS ( 'Dim_Customers'[is_churned_proxy] = TRUE () )
+			)
+		formatString: #,##0
+		displayFolder: 06 - Churn Risk
+
+	/// Top 20% LTV customers who have been inactive for 90+ days relative to 2018-09-03.
+	measure 'High Value At Risk Count' =
+			CALCULATE (
+			    COUNTROWS ( 'Dim_Customers' ),
+			    KEEPFILTERS ( 'Dim_Customers'[is_high_value_at_risk] = TRUE () )
+			)
+		formatString: #,##0
+		displayFolder: 06 - Churn Risk
+
+	/// Historical lifetime revenue of customers in the 180+ day churned-proxy tier.
+	measure 'Revenue at Risk' =
+			CALCULATE (
+			    SUM ( 'Dim_Customers'[revenue_at_risk] ),
+			    KEEPFILTERS ( 'Dim_Customers'[is_churned_proxy] = TRUE () )
+			)
+		formatString: "R$" #,##0.00
+		displayFolder: 06 - Churn Risk
+
+	/// Historical lifetime revenue of Top 20% LTV customers who are 90+ days inactive.
+	measure 'High Value Revenue at Risk' =
+			CALCULATE (
+			    SUM ( 'Dim_Customers'[lifetime_total_revenue] ),
+			    KEEPFILTERS ( 'Dim_Customers'[is_high_value_at_risk] = TRUE () )
+			)
+		formatString: "R$" #,##0.00
+		displayFolder: 06 - Churn Risk
+
+	/// Mean recency in days relative to dataset reference date 2018-09-03.
+	measure 'Avg Days Since Last Purchase' =
+			CALCULATE (
+			    AVERAGE ( 'Dim_Customers'[days_since_last_purchase] ),
+			    KEEPFILTERS ( 'Dim_Customers'[total_valid_orders] > 0 )
+			)
+		formatString: #,##0.0
+		displayFolder: 06 - Churn Risk
+
+	/// Days since last valid purchase (for customer-level win-back tables).
+	measure 'Days Inactive' = MIN ( 'Dim_Customers'[days_since_last_purchase] )
+		formatString: #,##0
+		displayFolder: 06 - Churn Risk
+
+	/// Total valid orders placed by the customer.
+	measure 'Customer Orders' = SUM ( 'Dim_Customers'[total_valid_orders] )
+		formatString: #,##0
+		displayFolder: 06 - Churn Risk
+
+	/// Total historical recognized spend (product + freight) by the customer.
+	measure 'Customer Lifetime Revenue' = SUM ( 'Dim_Customers'[lifetime_total_revenue] )
+		formatString: "R$" #,##0.00
+		displayFolder: 06 - Churn Risk
+
+	column 'Customer ID'
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column customer_geo_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_geo_key
+
+	column City
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_city
+
+	column State
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_region
+
+	column 'First Purchase'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+	column 'Last Purchase'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: last_order_date
+
+	column 'First Purchase Month'
+		dataType: dateTime
+		formatString: yyyy-MM
+		summarizeBy: none
+		sourceColumn: first_purchase_month
+
+	column total_valid_orders
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: total_valid_orders
+
+	column has_only_canceled_orders
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: has_only_canceled_orders
+
+	column lifetime_product_revenue
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: lifetime_product_revenue
+
+	column lifetime_freight_revenue
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: lifetime_freight_revenue
+
+	column lifetime_total_revenue
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: lifetime_total_revenue
+
+	column avg_order_value
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: avg_order_value
+
+	column days_since_last_purchase
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: days_since_last_purchase
+
+	column is_repeat_customer
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_repeat_customer
+
+	column 'Purchase Frequency'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: frequency_bucket
+
+	column 'Value Segment'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: value_segment
+
+	column 'Risk Tier'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: churn_risk_tier
+
+	column is_churned_proxy
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_churned_proxy
+
+	column is_high_value_at_risk
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_high_value_at_risk
+
+	column revenue_at_risk
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: revenue_at_risk
+
+	partition Dim_Customers = entity
+		mode: directLake
+		source
+			entityName: bi_dim_customers
+			expressionSource: 'DirectLake - Olist Lakehouse'

@@ -1,0 +1,20 @@
+# PROJECT_STATE.md — Olist E-Commerce Intelligence Platform
+
+- **Current Stage:** Complete (Stages 1–5 Verified & Deployed)
+- **Last Updated:** 2026-12-15
+- **Workspace Root:** `/home/dhina/E-commerce sales and customer analytics/olist-powerbi-dashboard`
+- **Live Power BI Service Report URL:** `https://app.powerbi.com/groups/69e79523-7d00-4ab7-9e53-f43fd6ff2a8f/reports/9977cbe7-d05c-489c-a3e9-0e40c21d5ee4`
+
+## Completed Stages
+- **Stage 1 — Discovery & Architecture:** Audited environment (`Python 3.14.4`, `fab 1.9.0`, `gh 2.106.1`, active `FTL64` trial capacity), profiled 8 raw Kaggle Olist CSVs, designed star schema & 8-page report contract (`docs/architecture.md`).
+- **Stage 2 — Data Engineering:** Built `scripts/data_pipeline.py`, `scripts/data_validation.py`, `scripts/generate_summary.py`, and `tests/test_pipeline.py`; generated 10 star-schema tables (`data/processed/`), 22/22 validation checks, 4/4 pytest tests, `docs/data_dictionary.md`, and `docs/methodology.md`.
+- **Stage 3 — Semantic Model & DAX:** Loaded 10 `bi_*` Delta tables into `olist_lakehouse.Lakehouse` (`6511abdc-696f-425c-ad48-db5008930b27`), authored Direct Lake TMDL model (`powerbi/model/Olist_Intelligence.SemanticModel`, 10 tables, 35 DAX measures), deployed `Olist_Intelligence_Model` (`70b668c0-dcfa-47a4-87a6-377a9bc0d496`), framed Direct Lake, and verified `19/19` live DAX parity checks against Python ground truth (`scripts/validate_dax_live.py`).
+- **Stage 4 — Report Development:** Authored 8 main pages + 1 hidden Category Drillthrough page (`powerbi/reports/Olist_Intelligence.Report`, 82 visuals) and custom Executive Light theme (`powerbi/themes/olist_executive_theme.json`), validated with `powerbi-report-author validate` (`0` errors, `0` warnings).
+- **Stage 5 — QA, Portfolio & Deployment:** Published `Olist E-Commerce Intelligence Platform` (`9977cbe7-d05c-489c-a3e9-0e40c21d5ee4`) to Fabric workspace `69e79523-7d00-4ab7-9e53-f43fd6ff2a8f`, verified all 8 pages + slicer interactivity live in Chrome at `1920x1080`, resolved visual/DAX findings (`TREATAS` negative review rate, `Reviewed Orders` score distribution, DAX `RANK` sequence, State Logistics scatter replacing tenant-blocked Azure Maps, full-width `pageNavigator`), captured all 8 final screenshots (`screenshots/page_1_*.png` .. `page_8_*.png`), authored `README.md` & `docs/deployment.md`, and initialized local Git repository.
+
+## Validation Status (Final State)
+- `scripts/data_validation.py`: **22/22 passed**
+- `pytest -v tests/test_pipeline.py`: **4/4 passed**
+- `powerbi-report-author validate`: **0 errors, 0 warnings**
+- `scripts/validate_dax_live.py`: **19/19 live DAX parity checks passed (0.00 variance)**
+- **Live Browser Verification (`app.powerbi.com`):** All 8 pages verified at `1920x1080` with zero visual errors, zero horizontal/tab clipping, and live slicer filtering confirmed.

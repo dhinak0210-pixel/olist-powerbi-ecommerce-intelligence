@@ -1,0 +1,170 @@
+/// Order line-item fact table at (order_id, order_item_id) grain (112,650 rows).
+table Fact_Order_Items
+
+	/// Total recognized gross sales (product price + freight), excluding canceled and unavailable orders.
+	measure 'Total Revenue' =
+			CALCULATE (
+			    SUM ( 'Fact_Order_Items'[total_item_value] ),
+			    KEEPFILTERS ( 'Fact_Order_Items'[is_recognized_sale] = TRUE () )
+			)
+		formatString: "R$" #,##0.00
+		displayFolder: 01 - Revenue
+
+	/// Recognized item merchandise revenue excluding freight and canceled/unavailable orders.
+	measure 'Product Revenue' =
+			CALCULATE (
+			    SUM ( 'Fact_Order_Items'[price] ),
+			    KEEPFILTERS ( 'Fact_Order_Items'[is_recognized_sale] = TRUE () )
+			)
+		formatString: "R$" #,##0.00
+		displayFolder: 01 - Revenue
+
+	/// Recognized shipping/freight charges excluding canceled and unavailable orders.
+	measure 'Freight Revenue' =
+			CALCULATE (
+			    SUM ( 'Fact_Order_Items'[freight_value] ),
+			    KEEPFILTERS ( 'Fact_Order_Items'[is_recognized_sale] = TRUE () )
+			)
+		formatString: "R$" #,##0.00
+		displayFolder: 01 - Revenue
+
+	/// Freight revenue as a percentage of total recognized revenue.
+	measure 'Freight Share %' = DIVIDE ( [Freight Revenue], [Total Revenue] )
+		formatString: 0.0%
+		displayFolder: 01 - Revenue
+
+	/// Total line items sold in recognized orders.
+	measure 'Total Items Sold' =
+			CALCULATE (
+			    COUNTROWS ( 'Fact_Order_Items' ),
+			    KEEPFILTERS ( 'Fact_Order_Items'[is_recognized_sale] = TRUE () )
+			)
+		formatString: #,##0
+		displayFolder: 01 - Revenue
+
+	/// Total Revenue for the same period in the prior calendar year; BLANK when current period has no sales.
+	measure 'Revenue Previous Year' =
+			VAR _curr = [Total Revenue]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _curr ),
+			        CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( 'Dim_Date'[Date] ) )
+			    )
+		formatString: "R$" #,##0.00
+		displayFolder: 02 - Time Intelligence
+
+	/// Year-over-year percentage growth in Total Revenue (guards sparse <R$1,000 launch months in 2016).
+	measure 'Revenue YoY %' =
+			VAR _curr = [Total Revenue]
+			VAR _py = [Revenue Previous Year]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _curr ) && NOT ISBLANK ( _py ) && _py >= 1000,
+			        DIVIDE ( _curr - _py, _py )
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02 - Time Intelligence
+
+	/// Dynamic dense rank of product category by Total Revenue across all selected categories.
+	measure 'Revenue Rank by Category' =
+			IF (
+			    ISINSCOPE ( 'Dim_Products'[Category] ) && NOT ISBLANK ( [Total Revenue] ),
+			    RANK (
+			        DENSE,
+			        ALLSELECTED ( 'Dim_Products'[Category], 'Dim_Products'[Category Group] ),
+			        ORDERBY ( [Total Revenue], DESC )
+			    )
+			)
+		formatString: 0
+		displayFolder: 05 - Product
+
+	column order_item_sk
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_item_sk
+
+	column order_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column product_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column seller_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column order_date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column shipping_limit_date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+	column price
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: price
+
+	column freight_value
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: freight_value
+
+	column total_item_value
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: total_item_value
+
+	column is_recognized_sale
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_recognized_sale
+
+	column is_delivered
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+	partition Fact_Order_Items = entity
+		mode: directLake
+		source
+			entityName: bi_fact_order_items
+			expressionSource: 'DirectLake - Olist Lakehouse'

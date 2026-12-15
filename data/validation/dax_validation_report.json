@@ -1,0 +1,222 @@
+{
+  "all_passed": true,
+  "passed_count": 19,
+  "total_count": 19,
+  "checks": [
+    {
+      "metric": "Total Revenue",
+      "dax": 15740216.93,
+      "python": 15740216.93,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "Product Revenue",
+      "dax": 13494400.74,
+      "python": 13494400.74,
+      "diff": 1e-06,
+      "passed": true
+    },
+    {
+      "metric": "Freight Revenue",
+      "dax": 2245816.19,
+      "python": 2245816.19,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "Total Orders",
+      "dax": 98207.0,
+      "python": 98207.0,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "Average Order Value",
+      "dax": 160.2759,
+      "python": 160.28,
+      "diff": 0.004084,
+      "passed": true
+    },
+    {
+      "metric": "Unique Customers",
+      "dax": 94990.0,
+      "python": 94990.0,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "Repeat Customers",
+      "dax": 2888.0,
+      "python": 2888.0,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "Repeat Customer Rate (%)",
+      "dax": 3.0403,
+      "python": 3.04,
+      "diff": 0.00032,
+      "passed": true
+    },
+    {
+      "metric": "New Customers",
+      "dax": 94990.0,
+      "python": 94990.0,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "Churned Customer Count (180d)",
+      "dax": 57669.0,
+      "python": 57669.0,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "High Value At Risk Count",
+      "dax": 15449.0,
+      "python": 15449.0,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "Revenue at Risk",
+      "dax": 9405809.11,
+      "python": 9405809.11,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "High Value Revenue at Risk",
+      "dax": 6844648.44,
+      "python": 6844648.44,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "Average Review Score",
+      "dax": 4.1161,
+      "python": 4.116,
+      "diff": 0.000122,
+      "passed": true
+    },
+    {
+      "metric": "Average Delivery Days",
+      "dax": 12.5582,
+      "python": 12.56,
+      "diff": 0.001799,
+      "passed": true
+    },
+    {
+      "metric": "On-Time Delivery Rate (%)",
+      "dax": 93.2269,
+      "python": 93.23,
+      "diff": 0.00309,
+      "passed": true
+    },
+    {
+      "metric": "2018 Revenue YoY (%)",
+      "dax": 21.1923,
+      "python": 21.19,
+      "diff": 0.00231,
+      "passed": true
+    },
+    {
+      "metric": "Top Category Revenue (Health & Beauty)",
+      "dax": 1437847.4,
+      "python": 1437847.4,
+      "diff": 0.0,
+      "passed": true
+    },
+    {
+      "metric": "Top Category Orders (Health & Beauty)",
+      "dax": 8800.0,
+      "python": 8800.0,
+      "diff": 0.0,
+      "passed": true
+    }
+  ],
+  "yoy_breakdown": [
+    {
+      "Dim_Date[Year]": 2016,
+      "[Total Revenue]": 51653.829999999994,
+      "[Revenue PY]": null,
+      "[Revenue YoY Pct]": null
+    },
+    {
+      "Dim_Date[Year]": 2017,
+      "[Total Revenue]": 7092725.370000059,
+      "[Revenue PY]": 51653.829999999994,
+      "[Revenue YoY Pct]": 136.31267110299584
+    },
+    {
+      "Dim_Date[Year]": 2018,
+      "[Total Revenue]": 8595837.729999945,
+      "[Revenue PY]": 7092725.3699999945,
+      "[Revenue YoY Pct]": 0.21192310171174034
+    }
+  ],
+  "top_5_categories": [
+    {
+      "Dim_Products[Category]": "Health & Beauty",
+      "[Total Revenue]": 1437847.3999999987,
+      "[Total Orders]": 8800,
+      "[AOV]": 163.39174999999986,
+      "[Rank]": 1,
+      "[Avg Review]": 4.191581342434585
+    },
+    {
+      "Dim_Products[Category]": "Watches & Gifts",
+      "[Total Revenue]": 1298292.4700000025,
+      "[Total Orders]": 5604,
+      "[AOV]": 231.67246074232736,
+      "[Rank]": 2,
+      "[Avg Review]": 4.0747260643075265
+    },
+    {
+      "Dim_Products[Category]": "Bed, Bath & Table",
+      "[Total Revenue]": 1240386.1300000008,
+      "[Total Orders]": 9399,
+      "[AOV]": 131.9700106394298,
+      "[Rank]": 3,
+      "[Avg Review]": 3.972062885064797
+    },
+    {
+      "Dim_Products[Category]": "Sports & Leisure",
+      "[Total Revenue]": 1148911.3500000013,
+      "[Total Orders]": 7673,
+      "[AOV]": 149.73430861462288,
+      "[Rank]": 4,
+      "[Avg Review]": 4.1846254071661235
+    },
+    {
+      "Dim_Products[Category]": "Computers & Accessories",
+      "[Total Revenue]": 1050941.5799999982,
+      "[Total Orders]": 6654,
+      "[AOV]": 157.94132551848486,
+      "[Rank]": 5,
+      "[Avg Review]": 4.0386864597390915
+    }
+  ],
+  "cohort_sample": [
+    {
+      "Fact_Cohort_Retention[Cohort Age (Months)]": 0.0,
+      "Fact_Cohort_Retention[is_complete_period]": true,
+      "[Retention Rate]": 1.0,
+      "[Active Customers]": 94990
+    },
+    {
+      "Fact_Cohort_Retention[Cohort Age (Months)]": 1.0,
+      "Fact_Cohort_Retention[is_complete_period]": true,
+      "[Retention Rate]": 0.0048367593712212815,
+      "[Active Customers]": 428
+    },
+    {
+      "Fact_Cohort_Retention[Cohort Age (Months)]": 2.0,
+      "Fact_Cohort_Retention[is_complete_period]": true,
+      "[Retention Rate]": 0.0033587156853235036,
+      "[Active Customers]": 277
+    }
+  ]
+}

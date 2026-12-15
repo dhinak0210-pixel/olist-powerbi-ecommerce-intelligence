@@ -1,0 +1,5 @@
+expression 'DirectLake - Olist Lakehouse' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/69e79523-7d00-4ab7-9e53-f43fd6ff2a8f/6511abdc-696f-425c-ad48-db5008930b27", [HierarchicalNavigation=true])
+		in
+		    Source

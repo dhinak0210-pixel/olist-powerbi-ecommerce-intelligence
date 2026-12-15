@@ -1,0 +1,63 @@
+/// Deduplicated Brazilian customer & seller geography with IBGE state centroids.
+table Dim_Geography
+
+	column geo_key
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: geo_key
+
+	column 'Zip Prefix'
+		dataType: int64
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: zip_code_prefix
+
+	column City
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+	column UF
+		dataType: string
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state_code
+
+	column 'State Name'
+		dataType: string
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state_name
+
+	column Region
+		dataType: string
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: macro_region
+
+	column Country
+		dataType: string
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	column state_lat
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: state_lat
+
+	column state_lon
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: state_lon
+
+	partition Dim_Geography = entity
+		mode: directLake
+		source
+			entityName: bi_dim_geography
+			expressionSource: 'DirectLake - Olist Lakehouse'

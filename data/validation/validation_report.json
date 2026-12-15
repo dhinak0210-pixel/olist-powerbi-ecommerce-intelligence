@@ -1,0 +1,129 @@
+{
+  "all_passed": true,
+  "total_checks": 22,
+  "passed_checks": 22,
+  "table_row_counts": {
+    "Dim_Date": 1096,
+    "Dim_Geography": 15250,
+    "Dim_Products": 32951,
+    "Dim_Sellers": 3095,
+    "Dim_Customers": 96096,
+    "Fact_Orders": 99441,
+    "Fact_Order_Items": 112650,
+    "Fact_Payments": 103886,
+    "Fact_Reviews": 99224,
+    "Fact_Cohort_Retention": 220
+  },
+  "checks": [
+    {
+      "check": "PK unique & non-null: Dim_Date.date_key",
+      "passed": true,
+      "detail": "dups=0, nulls=0"
+    },
+    {
+      "check": "PK unique & non-null: Dim_Geography.geo_key",
+      "passed": true,
+      "detail": "dups=0, nulls=0"
+    },
+    {
+      "check": "PK unique & non-null: Dim_Products.product_id",
+      "passed": true,
+      "detail": "dups=0, nulls=0"
+    },
+    {
+      "check": "PK unique & non-null: Dim_Sellers.seller_id",
+      "passed": true,
+      "detail": "dups=0, nulls=0"
+    },
+    {
+      "check": "PK unique & non-null: Dim_Customers.customer_unique_id",
+      "passed": true,
+      "detail": "dups=0, nulls=0"
+    },
+    {
+      "check": "PK unique & non-null: Fact_Orders.order_id",
+      "passed": true,
+      "detail": "dups=0, nulls=0"
+    },
+    {
+      "check": "PK unique & non-null: Fact_Order_Items.order_item_sk",
+      "passed": true,
+      "detail": "dups=0, nulls=0"
+    },
+    {
+      "check": "PK unique & non-null: Fact_Payments.payment_sk",
+      "passed": true,
+      "detail": "dups=0, nulls=0"
+    },
+    {
+      "check": "PK unique & non-null: Fact_Reviews.review_sk",
+      "passed": true,
+      "detail": "dups=0, nulls=0"
+    },
+    {
+      "check": "FK integrity: Fact_Orders.order_date_key -> Dim_Date",
+      "passed": true,
+      "detail": "orphans=0"
+    },
+    {
+      "check": "FK integrity: Fact_Orders.customer_unique_id -> Dim_Customers",
+      "passed": true,
+      "detail": "orphans=0"
+    },
+    {
+      "check": "FK integrity: Fact_Orders.customer_geo_key -> Dim_Geography",
+      "passed": true,
+      "detail": "orphans=0"
+    },
+    {
+      "check": "FK integrity: Fact_Order_Items.order_id -> Fact_Orders",
+      "passed": true,
+      "detail": "orphans=0"
+    },
+    {
+      "check": "FK integrity: Fact_Order_Items.product_id -> Dim_Products",
+      "passed": true,
+      "detail": "orphans=0"
+    },
+    {
+      "check": "FK integrity: Fact_Order_Items.seller_id -> Dim_Sellers",
+      "passed": true,
+      "detail": "orphans=0"
+    },
+    {
+      "check": "FK integrity: Fact_Payments.order_id -> Fact_Orders",
+      "passed": true,
+      "detail": "orphans=0"
+    },
+    {
+      "check": "FK integrity: Fact_Reviews.order_id -> Fact_Orders",
+      "passed": true,
+      "detail": "orphans=0"
+    },
+    {
+      "check": "Revenue reconciliation (Items == Orders for recognized sales)",
+      "passed": true,
+      "detail": "items_prod=13494400.74, orders_prod=13494400.74, items_tot=15740216.93, orders_tot=15740216.93"
+    },
+    {
+      "check": "Canceled/unavailable excluded from is_recognized_sale",
+      "passed": true,
+      "detail": "violations=0"
+    },
+    {
+      "check": "All product categories translated/mapped",
+      "passed": true,
+      "detail": "null_categories=0"
+    },
+    {
+      "check": "Cohort Month 0 retention == 100%",
+      "passed": true,
+      "detail": "cohorts=23, non_100pct=0"
+    },
+    {
+      "check": "Churn reference date anchored to 2018-09-03 (min days_since_last_purchase == 0)",
+      "passed": true,
+      "detail": "max_valid_date=2018-09-03, min_days_since_last_purchase=0"
+    }
+  ]
+}

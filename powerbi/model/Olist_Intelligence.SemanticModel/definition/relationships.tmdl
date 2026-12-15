@@ -1,0 +1,31 @@
+relationship 'Fact_Orders_to_Dim_Date'
+	fromColumn: Fact_Orders.order_date
+	toColumn: Dim_Date.Date
+
+relationship 'Fact_Orders_to_Dim_Customers'
+	fromColumn: Fact_Orders.customer_unique_id
+	toColumn: Dim_Customers.'Customer ID'
+
+relationship 'Fact_Orders_to_Dim_Geography'
+	fromColumn: Fact_Orders.customer_geo_key
+	toColumn: Dim_Geography.geo_key
+
+relationship 'Fact_Order_Items_to_Fact_Orders'
+	fromColumn: Fact_Order_Items.order_id
+	toColumn: Fact_Orders.order_id
+
+relationship 'Fact_Order_Items_to_Dim_Products'
+	fromColumn: Fact_Order_Items.product_id
+	toColumn: Dim_Products.product_id
+
+relationship 'Fact_Order_Items_to_Dim_Sellers'
+	fromColumn: Fact_Order_Items.seller_id
+	toColumn: Dim_Sellers.'Seller ID'
+
+relationship 'Fact_Payments_to_Fact_Orders'
+	fromColumn: Fact_Payments.order_id
+	toColumn: Fact_Orders.order_id
+
+relationship 'Fact_Reviews_to_Fact_Orders'
+	fromColumn: Fact_Reviews.order_id
+	toColumn: Fact_Orders.order_id

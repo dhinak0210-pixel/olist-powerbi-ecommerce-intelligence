@@ -1,0 +1,259 @@
+{
+  "kpis": {
+    "total_revenue": 15740216.93,
+    "product_revenue": 13494400.74,
+    "freight_revenue": 2245816.19,
+    "total_orders": 98207,
+    "unique_customers_valid": 94990,
+    "unique_customers_all_dim": 96096,
+    "average_order_value": 160.28,
+    "repeat_customers": 2888,
+    "repeat_customer_rate_pct": 3.04,
+    "new_customer_orders": 94990,
+    "returning_customer_orders": 3217,
+    "churned_customer_count_180d": 57669,
+    "high_value_at_risk_90plus_count": 15449,
+    "high_value_churned_180plus_count": 11416,
+    "revenue_at_risk_all_churned_180d": 9405809.11,
+    "revenue_at_risk_high_value_90plus": 6844648.44,
+    "avg_review_score": 4.116,
+    "avg_delivery_days": 12.56,
+    "on_time_delivery_rate_pct": 93.23
+  },
+  "revenue_by_year": {
+    "2016": 51653.83,
+    "2017": 7092725.37,
+    "2018": 8595837.73
+  },
+  "revenue_yoy_2018_vs_2017_pct": 21.19,
+  "top_10_categories": [
+    {
+      "category_display_name": "Health & Beauty",
+      "total_revenue": 1437847.4,
+      "product_revenue": 1255695.13,
+      "orders": 8800,
+      "items": 9634,
+      "aov": 163.39,
+      "rank": 1
+    },
+    {
+      "category_display_name": "Watches & Gifts",
+      "total_revenue": 1298292.47,
+      "product_revenue": 1198185.21,
+      "orders": 5604,
+      "items": 5970,
+      "aov": 231.67,
+      "rank": 2
+    },
+    {
+      "category_display_name": "Bed, Bath & Table",
+      "total_revenue": 1240386.13,
+      "product_revenue": 1035964.06,
+      "orders": 9399,
+      "items": 11097,
+      "aov": 131.97,
+      "rank": 3
+    },
+    {
+      "category_display_name": "Sports & Leisure",
+      "total_revenue": 1148911.35,
+      "product_revenue": 979740.92,
+      "orders": 7673,
+      "items": 8590,
+      "aov": 149.73,
+      "rank": 4
+    },
+    {
+      "category_display_name": "Computers & Accessories",
+      "total_revenue": 1050941.58,
+      "product_revenue": 904322.02,
+      "orders": 6654,
+      "items": 7781,
+      "aov": 157.94,
+      "rank": 5
+    },
+    {
+      "category_display_name": "Furniture & Decor",
+      "total_revenue": 900360.03,
+      "product_revenue": 727465.05,
+      "orders": 6425,
+      "items": 8298,
+      "aov": 140.13,
+      "rank": 6
+    },
+    {
+      "category_display_name": "Housewares",
+      "total_revenue": 772956.18,
+      "product_revenue": 626825.8,
+      "orders": 5847,
+      "items": 6915,
+      "aov": 132.2,
+      "rank": 7
+    },
+    {
+      "category_display_name": "Cool Stuff",
+      "total_revenue": 704086.24,
+      "product_revenue": 620770.49,
+      "orders": 3616,
+      "items": 3779,
+      "aov": 194.71,
+      "rank": 8
+    },
+    {
+      "category_display_name": "Automotive",
+      "total_revenue": 678711.76,
+      "product_revenue": 586585.73,
+      "orders": 3872,
+      "items": 4204,
+      "aov": 175.29,
+      "rank": 9
+    },
+    {
+      "category_display_name": "Garden & Tools",
+      "total_revenue": 579733.63,
+      "product_revenue": 481009.94,
+      "orders": 3505,
+      "items": 4328,
+      "aov": 165.4,
+      "rank": 10
+    }
+  ],
+  "top_10_states": [
+    {
+      "customer_state": "SP",
+      "total_revenue": 5882382.39,
+      "orders": 41132,
+      "customers": 39743
+    },
+    {
+      "customer_state": "RJ",
+      "total_revenue": 2115746.44,
+      "orders": 12699,
+      "customers": 12239
+    },
+    {
+      "customer_state": "MG",
+      "total_revenue": 1843195.36,
+      "orders": 11493,
+      "customers": 11128
+    },
+    {
+      "customer_state": "RS",
+      "total_revenue": 877636.85,
+      "orders": 5417,
+      "customers": 5233
+    },
+    {
+      "customer_state": "PR",
+      "total_revenue": 793287.65,
+      "orders": 4981,
+      "customers": 4822
+    },
+    {
+      "customer_state": "SC",
+      "total_revenue": 607716.42,
+      "orders": 3601,
+      "customers": 3499
+    },
+    {
+      "customer_state": "BA",
+      "total_revenue": 606632.05,
+      "orders": 3342,
+      "customers": 3242
+    },
+    {
+      "customer_state": "DF",
+      "total_revenue": 350736.8,
+      "orders": 2118,
+      "customers": 2055
+    },
+    {
+      "customer_state": "GO",
+      "total_revenue": 341186.44,
+      "orders": 1997,
+      "customers": 1932
+    },
+    {
+      "customer_state": "ES",
+      "total_revenue": 323268.95,
+      "orders": 2019,
+      "customers": 1950
+    }
+  ],
+  "delivery_delay_vs_review": [
+    {
+      "delivery_delay_bucket": "1-3 Days Late",
+      "orders": 1852,
+      "avg_review": 3.291
+    },
+    {
+      "delivery_delay_bucket": "4-7 Days Late",
+      "orders": 1748,
+      "avg_review": 2.106
+    },
+    {
+      "delivery_delay_bucket": "8+ Days Late",
+      "orders": 2781,
+      "avg_review": 1.698
+    },
+    {
+      "delivery_delay_bucket": "Early / On Time",
+      "orders": 89443,
+      "avg_review": 4.291
+    },
+    {
+      "delivery_delay_bucket": "Not Delivered",
+      "orders": 8,
+      "avg_review": 4.5
+    }
+  ],
+  "cohort_avg_retention_complete": [
+    {
+      "cohort_age_months": 0.0,
+      "retention_rate": 1.0,
+      "retention_pct": 100.0
+    },
+    {
+      "cohort_age_months": 1.0,
+      "retention_rate": 0.05458935,
+      "retention_pct": 5.459
+    },
+    {
+      "cohort_age_months": 2.0,
+      "retention_rate": 0.0033302222222222223,
+      "retention_pct": 0.333
+    },
+    {
+      "cohort_age_months": 3.0,
+      "retention_rate": 0.002535058823529412,
+      "retention_pct": 0.254
+    },
+    {
+      "cohort_age_months": 6.0,
+      "retention_rate": 0.0026284000000000004,
+      "retention_pct": 0.263
+    }
+  ],
+  "payment_mix": [
+    {
+      "payment_type_display": "Credit Card",
+      "payment_value": 12350042.56,
+      "orders": 75618
+    },
+    {
+      "payment_type_display": "Boleto",
+      "payment_value": 2826802.3,
+      "orders": 19539
+    },
+    {
+      "payment_type_display": "Voucher",
+      "payment_value": 349874.4,
+      "orders": 3745
+    },
+    {
+      "payment_type_display": "Debit Card",
+      "payment_value": 212417.75,
+      "orders": 1515
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+/// Product catalog with English-translated categories and macro groupings.
+table Dim_Products
+
+	column product_id
+		dataType: string
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column category_name_pt
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: category_name_pt
+
+	column category_name_en
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: category_name_en
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category_display_name
+
+	column 'Category Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category_group
+
+	column product_name_length
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_name_length
+
+	column product_description_length
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_description_length
+
+	column product_photos_qty
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_photos_qty
+
+	column product_weight_g
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+	column product_length_cm
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+	column product_height_cm
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+	column product_width_cm
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+	column product_volume_cm3
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_volume_cm3
+
+	partition Dim_Products = entity
+		mode: directLake
+		source
+			entityName: bi_dim_products
+			expressionSource: 'DirectLake - Olist Lakehouse'

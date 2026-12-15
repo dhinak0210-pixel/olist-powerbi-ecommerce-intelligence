@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Power BI local cache / Desktop temporary state
+*.abf
+*.pbix
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Credentials & local env
+.env
+*.pem
+*.key
+secrets/
+
+# Large local datasets (reproducible from Kaggle Olist via scripts/data_pipeline.py)
+data/raw/*.csv
+data/processed/*.csv

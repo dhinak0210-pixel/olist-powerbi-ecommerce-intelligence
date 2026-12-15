@@ -1,0 +1,15 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table Dim_Date
+ref table Dim_Geography
+ref table Dim_Products
+ref table Dim_Sellers
+ref table Dim_Customers
+ref table Fact_Orders
+ref table Fact_Order_Items
+ref table Fact_Payments
+ref table Fact_Reviews
+ref table Fact_Cohort_Retention

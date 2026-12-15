@@ -1,0 +1,142 @@
+/// Deduplicated review fact table at (order_id, review_id) grain (99,224 rows).
+table Fact_Reviews
+
+	/// Distinct recognized orders with a customer review.
+	measure 'Reviewed Orders' =
+			CALCULATE (
+			    DISTINCTCOUNT ( 'Fact_Reviews'[order_id] ),
+			    KEEPFILTERS ( 'Fact_Reviews'[is_recognized_sale] = TRUE () )
+			)
+		formatString: #,##0
+		displayFolder: 07 - Customer Experience
+
+	/// Mean customer review score (1-5) for recognized orders.
+	measure 'Average Review Score' =
+			IF (
+			    ISCROSSFILTERED ( 'Dim_Products' ) || ISCROSSFILTERED ( 'Dim_Sellers' ),
+			    CALCULATE (
+			        AVERAGE ( 'Fact_Reviews'[Review Score] ),
+			        KEEPFILTERS ( 'Fact_Reviews'[is_recognized_sale] = TRUE () ),
+			        TREATAS ( VALUES ( 'Fact_Order_Items'[order_id] ), 'Fact_Orders'[order_id] )
+			    ),
+			    CALCULATE (
+			        AVERAGE ( 'Fact_Reviews'[Review Score] ),
+			        KEEPFILTERS ( 'Fact_Reviews'[is_recognized_sale] = TRUE () )
+			    )
+			)
+		formatString: 0.000
+		displayFolder: 07 - Customer Experience
+
+	/// Count of 1-star and 2-star reviews on recognized orders (supports category & seller filtering).
+	measure 'Negative Review Count' =
+			IF (
+			    ISCROSSFILTERED ( 'Dim_Products' ) || ISCROSSFILTERED ( 'Dim_Sellers' ),
+			    CALCULATE (
+			        COUNTROWS ( 'Fact_Reviews' ),
+			        KEEPFILTERS ( 'Fact_Reviews'[is_recognized_sale] = TRUE () ),
+			        KEEPFILTERS ( 'Fact_Reviews'[is_negative_review] = TRUE () ),
+			        TREATAS ( VALUES ( 'Fact_Order_Items'[order_id] ), 'Fact_Orders'[order_id] )
+			    ),
+			    CALCULATE (
+			        COUNTROWS ( 'Fact_Reviews' ),
+			        KEEPFILTERS ( 'Fact_Reviews'[is_recognized_sale] = TRUE () ),
+			        KEEPFILTERS ( 'Fact_Reviews'[is_negative_review] = TRUE () )
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 07 - Customer Experience
+
+	/// Share of reviews rated 1 or 2 stars (respects category & seller context).
+	measure 'Negative Review Rate' =
+			VAR _totalRev =
+			    IF (
+			        ISCROSSFILTERED ( 'Dim_Products' ) || ISCROSSFILTERED ( 'Dim_Sellers' ),
+			        CALCULATE (
+			            COUNTROWS ( 'Fact_Reviews' ),
+			            KEEPFILTERS ( 'Fact_Reviews'[is_recognized_sale] = TRUE () ),
+			            TREATAS ( VALUES ( 'Fact_Order_Items'[order_id] ), 'Fact_Orders'[order_id] )
+			        ),
+			        CALCULATE (
+			            COUNTROWS ( 'Fact_Reviews' ),
+			            KEEPFILTERS ( 'Fact_Reviews'[is_recognized_sale] = TRUE () )
+			        )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Total Orders] ),
+			        DIVIDE ( [Negative Review Count], _totalRev )
+			    )
+		formatString: 0.00%
+		displayFolder: 07 - Customer Experience
+
+	column review_sk
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: review_sk
+
+	column review_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: review_id
+
+	column order_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column 'Review Score'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: review_score
+
+	column has_comment
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: has_comment
+
+	column is_negative_review
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_negative_review
+
+	column is_latest_order_review
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_latest_order_review
+
+	column review_creation_date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+	column review_answer_timestamp
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: review_answer_timestamp
+
+	column is_recognized_sale
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_recognized_sale
+
+	partition Fact_Reviews = entity
+		mode: directLake
+		source
+			entityName: bi_fact_reviews
+			expressionSource: 'DirectLake - Olist Lakehouse'
