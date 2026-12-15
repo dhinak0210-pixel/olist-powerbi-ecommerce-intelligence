@@ -146,15 +146,15 @@
     },
     {
       "Dim_Date[Year]": 2017,
-      "[Total Revenue]": 7092725.370000059,
+      "[Total Revenue]": 7092725.370000033,
       "[Revenue PY]": 51653.829999999994,
-      "[Revenue YoY Pct]": 136.31267110299584
+      "[Revenue YoY Pct]": 136.31267110299532
     },
     {
       "Dim_Date[Year]": 2018,
-      "[Total Revenue]": 8595837.729999945,
+      "[Total Revenue]": 8595837.729999952,
       "[Revenue PY]": 7092725.3699999945,
-      "[Revenue YoY Pct]": 0.21192310171174034
+      "[Revenue YoY Pct]": 0.2119231017117414
     }
   ],
   "top_5_categories": [

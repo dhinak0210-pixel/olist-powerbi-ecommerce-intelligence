@@ -4,7 +4,7 @@
 - **Workspace:** `E-commerce sales and customer analytics` (`69e79523-7d00-4ab7-9e53-f43fd6ff2a8f`)
 - **Capacity:** `Trial-20261125T100819Z-LvZhFy3uhk2HyOrDIM1eew` (`FTL64`, Central India)
 - **Lakehouse:** `olist_lakehouse` (`6511abdc-696f-425c-ad48-db5008930b27`) — hosts 10 Delta tables prefixed `bi_*` (`bi_dim_date`, `bi_dim_geography`, `bi_dim_products`, `bi_dim_sellers`, `bi_dim_customers`, `bi_fact_orders`, `bi_fact_order_items`, `bi_fact_payments`, `bi_fact_reviews`, `bi_fact_cohort_retention`).
-- **Semantic Model:** `Olist_Intelligence_Model` (`70b668c0-dcfa-47a4-87a6-377a9bc0d496`, Direct Lake mode, 10 tables, 35 DAX measures).
+- **Semantic Model:** `Olist_Intelligence_Model` (`70b668c0-dcfa-47a4-87a6-377a9bc0d496`, Direct Lake mode, 10 tables, 37 DAX measures).
 - **Power BI Report:** `Olist E-Commerce Intelligence Platform` (`9977cbe7-d05c-489c-a3e9-0e40c21d5ee4`, PBIR format, 8 main pages + 1 hidden Category Drillthrough page).
 - **Hosted Power BI Service Report URL:**
   `https://app.powerbi.com/groups/69e79523-7d00-4ab7-9e53-f43fd6ff2a8f/reports/9977cbe7-d05c-489c-a3e9-0e40c21d5ee4`

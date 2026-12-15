@@ -65,6 +65,11 @@ table Fact_Order_Items
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 02 - Time Intelligence
 
+	/// 2018 recognized revenue (Jan 1 - Sep 3) compared to full-year 2017 (+21.19%).
+	measure '2018 vs 2017 YoY %' = CALCULATE ( [Revenue YoY %], 'Dim_Date'[Year] = 2018 )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 02 - Time Intelligence
+
 	/// Dynamic dense rank of product category by Total Revenue across all selected categories.
 	measure 'Revenue Rank by Category' =
 			IF (

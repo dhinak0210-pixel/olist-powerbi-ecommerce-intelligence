@@ -1,6 +1,6 @@
 # DAX Measures Catalog — Olist E-Commerce Intelligence Platform
 
-Total validated measures: **35**
+Total validated measures: **37**
 
 ### `Total Revenue` (`Fact_Order_Items` | Folder: `01 - Revenue`)
 - **Definition:** Total recognized gross sales (product price + freight), excluding canceled and unavailable orders.
@@ -79,6 +79,14 @@ RETURN
         NOT ISBLANK ( _curr ) && NOT ISBLANK ( _py ) && _py >= 1000,
         DIVIDE ( _curr - _py, _py )
     )
+```
+
+### `2018 vs 2017 YoY %` (`Fact_Order_Items` | Folder: `02 - Time Intelligence`)
+- **Definition:** 2018 recognized revenue (Jan 1 - Sep 3) compared to full-year 2017 (+21.19%).
+- **Format:** `+0.00%;-0.00%;0.00%`
+```dax
+2018 vs 2017 YoY % =
+CALCULATE ( [Revenue YoY %], 'Dim_Date'[Year] = 2018 )
 ```
 
 ### `Revenue Rank by Category` (`Fact_Order_Items` | Folder: `05 - Product`)
@@ -466,9 +474,21 @@ DIVIDE (
 ```
 
 ### `Cohort Active Customers` (`Fact_Cohort_Retention` | Folder: `09 - Cohort Retention`)
-- **Definition:** Distinct active customers in a cohort month at a given cohort age.
+- **Definition:** Sum of active customer-month observations across cohort cells.
 - **Format:** `#,##0`
 ```dax
 Cohort Active Customers =
 SUM ( 'Fact_Cohort_Retention'[active_customers] )
+```
+
+### `Month-1 Retention Rate` (`Fact_Cohort_Retention` | Folder: `09 - Cohort Retention`)
+- **Definition:** Average retention rate 1 month after first purchase across complete cohorts (0.48%).
+- **Format:** `0.00%`
+```dax
+Month-1 Retention Rate =
+CALCULATE (
+    [Customer Retention Rate],
+    KEEPFILTERS ( 'Fact_Cohort_Retention'[Cohort Age (Months)] = 1 ),
+    KEEPFILTERS ( 'Fact_Cohort_Retention'[is_complete_period] = TRUE () )
+)
 ```

@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dim_Customers"
+                      "Entity": "Fact_Orders"
                     }
                   },
-                  "Property": "Repeat Customer Rate"
+                  "Property": "Unique Customers"
                 }
               },
-              "queryRef": "Dim_Customers.Repeat Customer Rate",
-              "nativeQueryRef": "Repeat Rate"
+              "queryRef": "Fact_Orders.Unique Customers",
+              "nativeQueryRef": "Unique Customers"
             },
             {
               "field": {
@@ -48,6 +48,34 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
+                      "Entity": "Dim_Customers"
+                    }
+                  },
+                  "Property": "Repeat Customer Rate"
+                }
+              },
+              "queryRef": "Dim_Customers.Repeat Customer Rate",
+              "nativeQueryRef": "Repeat Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Cohort_Retention"
+                    }
+                  },
+                  "Property": "Month-1 Retention Rate"
+                }
+              },
+              "queryRef": "Fact_Cohort_Retention.Month-1 Retention Rate",
+              "nativeQueryRef": "Month-1 Retention"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
                       "Entity": "Fact_Orders"
                     }
                   },
@@ -56,34 +84,6 @@
               },
               "queryRef": "Fact_Orders.Returning Customer Revenue",
               "nativeQueryRef": "Returning Revenue"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fact_Cohort_Retention"
-                    }
-                  },
-                  "Property": "Cohort Active Customers"
-                }
-              },
-              "queryRef": "Fact_Cohort_Retention.Cohort Active Customers",
-              "nativeQueryRef": "Cohort Active Buyers"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fact_Cohort_Retention"
-                    }
-                  },
-                  "Property": "Customer Retention Rate"
-                }
-              },
-              "queryRef": "Fact_Cohort_Retention.Customer Retention Rate",
-              "nativeQueryRef": "Cohort Retention Rate"
             }
           ]
         }
@@ -115,6 +115,13 @@
                       "Value": "'#0F172A'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

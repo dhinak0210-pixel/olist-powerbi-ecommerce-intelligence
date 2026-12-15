@@ -10,9 +10,19 @@ table Fact_Cohort_Retention
 		formatString: 0.00%
 		displayFolder: 09 - Cohort Retention
 
-	/// Distinct active customers in a cohort month at a given cohort age.
+	/// Sum of active customer-month observations across cohort cells.
 	measure 'Cohort Active Customers' = SUM ( 'Fact_Cohort_Retention'[active_customers] )
 		formatString: #,##0
+		displayFolder: 09 - Cohort Retention
+
+	/// Average retention rate 1 month after first purchase across complete cohorts (0.48%).
+	measure 'Month-1 Retention Rate' =
+			CALCULATE (
+			    [Customer Retention Rate],
+			    KEEPFILTERS ( 'Fact_Cohort_Retention'[Cohort Age (Months)] = 1 ),
+			    KEEPFILTERS ( 'Fact_Cohort_Retention'[is_complete_period] = TRUE () )
+			)
+		formatString: 0.00%
 		displayFolder: 09 - Cohort Retention
 
 	column cohort_month_date

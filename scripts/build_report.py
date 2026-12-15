@@ -653,14 +653,14 @@ def build_report() -> None:
     p2_visuals = page_header_visuals(
         p2,
         "Sales Performance & Monetization",
-        "Product vs freight revenue split, YoY comparison, AOV dynamics, and payment behavior",
+        "2018 covers Jan 1 – Sep 3 (+21.19% vs full-year 2017; +134.93% vs Jan–Sep 2017)",
     ) + [
         make_kpi_strip(f"{p2}_kpi", 142, [
             ("Fact_Order_Items", "Total Revenue", "Total Revenue"),
             ("Fact_Order_Items", "Product Revenue", "Product Revenue"),
             ("Fact_Order_Items", "Freight Revenue", "Freight Revenue"),
             ("Fact_Order_Items", "Freight Share %", "Freight Share %"),
-            ("Fact_Order_Items", "Revenue YoY %", "Revenue YoY %"),
+            ("Fact_Order_Items", "2018 vs 2017 YoY %", "2018 vs 2017 YoY %"),
         ]),
         make_visual(
             f"{p2}_yoy", "lineChart", 24, 260, 928, 390, 4000,
@@ -800,15 +800,15 @@ def build_report() -> None:
     p4_visuals = page_header_visuals(
         p4,
         "Cohort & Retention Intelligence",
-        "First-purchase monthly cohorts (complete observation periods through 2018-08)",
+        "First-purchase monthly cohorts (complete observation periods through 2018-08; totals disabled on heatmap)",
     ) + [
         make_kpi_strip(f"{p4}_kpi", 142, [
-            ("Dim_Customers", "Repeat Customer Rate", "Repeat Rate"),
+            ("Fact_Orders", "Unique Customers", "Unique Customers"),
             ("Dim_Customers", "Repeat Customers", "Repeat Buyers"),
+            ("Dim_Customers", "Repeat Customer Rate", "Repeat Rate"),
+            ("Fact_Cohort_Retention", "Month-1 Retention Rate", "Month-1 Retention"),
             ("Fact_Orders", "Returning Customer Revenue", "Returning Revenue"),
-            ("Fact_Cohort_Retention", "Cohort Active Customers", "Cohort Active Buyers"),
-            ("Fact_Cohort_Retention", "Customer Retention Rate", "Cohort Retention Rate"),
-        ], accent_color="#0D9488"),
+        ], accent_color="#0D9488", exact_units=True),
         make_visual(
             f"{p4}_cohort_mtx", "pivotTable", 24, 260, 1248, 796, 4000,
             {
@@ -818,6 +818,9 @@ def build_report() -> None:
             },
             "Monthly Cohort Retention Matrix (Cohort Month x Months Since First Purchase)",
             "Filtered to complete observation periods (< 2018-09) so partial September data does not distort retention",
+            objects={
+                "subTotals": [{"properties": {"rowSubtotals": lit("false"), "columnSubtotals": lit("false")}}]
+            },
             filters=[make_cat_filter_bool(f"{p4}_complete_flt", "Fact_Cohort_Retention", "is_complete_period", True)],
         ),
         make_visual(
@@ -977,7 +980,7 @@ def build_report() -> None:
     p7_visuals = page_header_visuals(
         p7,
         "Geographical & Logistics Footprint",
-        "State-level GMV concentration, shipping cost share, and delivery lead-time opportunities",
+        "State GMV, freight & lead time (Azure Maps blocked by tenant admin region policy; using State Logistics Scatter)",
     ) + [
         make_kpi_strip(f"{p7}_kpi", 142, [
             ("Fact_Order_Items", "Total Revenue", "Total Revenue"),

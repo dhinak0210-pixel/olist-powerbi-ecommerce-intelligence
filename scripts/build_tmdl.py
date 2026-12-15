@@ -206,6 +206,14 @@ def build_model() -> None:
         ),
         (
             "Fact_Order_Items",
+            "2018 vs 2017 YoY %",
+            "CALCULATE ( [Revenue YoY %], 'Dim_Date'[Year] = 2018 )",
+            "+0.00%;-0.00%;0.00%",
+            "02 - Time Intelligence",
+            "2018 recognized revenue (Jan 1 - Sep 3) compared to full-year 2017 (+21.19%).",
+        ),
+        (
+            "Fact_Order_Items",
             "Revenue Rank by Category",
             "IF (\n    ISINSCOPE ( 'Dim_Products'[Category] ) && NOT ISBLANK ( [Total Revenue] ),\n    RANK (\n        DENSE,\n        ALLSELECTED ( 'Dim_Products'[Category], 'Dim_Products'[Category Group] ),\n        ORDERBY ( [Total Revenue], DESC )\n    )\n)",
             "0",
@@ -426,7 +434,15 @@ def build_model() -> None:
             "SUM ( 'Fact_Cohort_Retention'[active_customers] )",
             "#,##0",
             "09 - Cohort Retention",
-            "Distinct active customers in a cohort month at a given cohort age.",
+            "Sum of active customer-month observations across cohort cells.",
+        ),
+        (
+            "Fact_Cohort_Retention",
+            "Month-1 Retention Rate",
+            "CALCULATE (\n    [Customer Retention Rate],\n    KEEPFILTERS ( 'Fact_Cohort_Retention'[Cohort Age (Months)] = 1 ),\n    KEEPFILTERS ( 'Fact_Cohort_Retention'[is_complete_period] = TRUE () )\n)",
+            "0.00%",
+            "09 - Cohort Retention",
+            "Average retention rate 1 month after first purchase across complete cohorts (0.48%).",
         ),
     ]
 

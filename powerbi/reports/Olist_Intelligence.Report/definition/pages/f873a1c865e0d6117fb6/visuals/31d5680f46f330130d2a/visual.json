@@ -79,11 +79,11 @@
                       "Entity": "Fact_Order_Items"
                     }
                   },
-                  "Property": "Revenue YoY %"
+                  "Property": "2018 vs 2017 YoY %"
                 }
               },
-              "queryRef": "Fact_Order_Items.Revenue YoY %",
-              "nativeQueryRef": "Revenue YoY %"
+              "queryRef": "Fact_Order_Items.2018 vs 2017 YoY %",
+              "nativeQueryRef": "2018 vs 2017 YoY %"
             }
           ]
         }

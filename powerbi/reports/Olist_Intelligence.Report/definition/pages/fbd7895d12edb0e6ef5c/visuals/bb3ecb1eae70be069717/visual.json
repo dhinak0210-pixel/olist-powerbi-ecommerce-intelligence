@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "First-purchase monthly cohorts (complete observation periods through 2018-08)",
+                    "value": "First-purchase monthly cohorts (complete observation periods through 2018-08; totals disabled on heatmap)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12px",

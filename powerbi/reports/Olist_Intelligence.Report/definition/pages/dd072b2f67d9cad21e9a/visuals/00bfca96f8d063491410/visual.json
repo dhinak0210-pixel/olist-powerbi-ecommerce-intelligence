@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "State-level GMV concentration, shipping cost share, and delivery lead-time opportunities",
+                    "value": "State GMV, freight & lead time (Azure Maps blocked by tenant admin region policy; using State Logistics Scatter)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12px",
